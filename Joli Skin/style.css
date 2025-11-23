@@ -1,0 +1,1072 @@
+/* --- CSS Base General --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Establecer box-sizing universal para evitar problemas con padding/border */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ---------------------------------------------------- */
+/* --- PALETA DE COLORES --- */
+/* Base: #333 (texto), #f7f7f7 (fondo claro), #fff (fondo blanco) */
+/* Marca principal (Marrón oscuro/Chocolate): #5d4037 */
+/* Marca acento (Marrón claro/Tostado): #a1887f */
+/* ---------------------------------------------------- */
+
+/* --- ENCABEZADO Y NAVEGACIÓN 🧭 --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    height: 40px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+.logo h1 {
+    font-family: 'Playfair Display', serif; /* Tipo de letra más elegante para el nombre */
+    font-size: 1.8em;
+    color: #5d4037; 
+    margin: 0;
+}
+
+/* Base del Menú Principal */
+.menu {
+    list-style: none;
+    padding: 0; 
+    margin: 0; 
+    display: flex;
+    gap: 25px;
+}
+.menu li {
+    position: relative; 
+}
+.menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.menu a:hover {
+    color: #a1887f; 
+}
+
+/* Submenú Desplegable */
+.submenu {
+    display: none; 
+    position: absolute; 
+    top: 100%; 
+    left: 0; 
+    background-color: #fff;
+    list-style: none; 
+    padding: 5px 0;
+    margin: 0;
+    min-width: 180px;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+}
+.submenu li a {
+    display: block; 
+    padding: 8px 15px; 
+    color: #333; 
+    font-weight: 400;
+}
+.submenu li a:hover {
+    background-color: #f7f7f7;
+    color: #a1887f; 
+}
+.dropdown:hover > .submenu {
+    display: block;
+}
+
+/* Iconos del Header y Carrito */
+.iconos-header {
+    display: flex;
+    align-items: center;
+}
+.carrito-enlace {
+    position: relative;
+    color: #5d4037; 
+    font-size: 24px; 
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.carrito-enlace:hover {
+    color: #a1887f;
+}
+.contador-carrito {
+    position: absolute;
+    top: -8px; 
+    right: -10px;
+    background-color: #a1887f; 
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    min-width: 20px; 
+    text-align: center;
+    line-height: 1.2; 
+}
+
+/* ---------------------------------------------------- */
+/* --- CONTENIDO PRINCIPAL Y DETALLE DE PRODUCTO 🧼 --- */
+/* ---------------------------------------------------- */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.producto-info-container {
+    display: flex;
+    gap: 40px;
+    padding-bottom: 20px;
+    flex-wrap: wrap; 
+}
+
+/* Contenedor de Imagen */
+.producto-imagen-principal {
+    flex-basis: 40%; /* Ocupa el 40% del espacio */
+    min-width: 280px; /* Ancho mínimo para que no colapse */
+}
+.producto-imagen-principal img {
+    max-width: 100%; 
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor de Información y Compra */
+.informacion-compra {
+    flex-basis: 55%; /* Ocupa el 55% restante */
+    flex-grow: 1;
+}
+
+.informacion-compra h2 {
+    color: #5d4037;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2em;
+    margin-top: 0;
+}
+
+.precio-unitario {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #a1887f;
+    margin: 10px 0 20px 0;
+}
+
+.descripcion {
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.formulario-compra {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.opcion-grupo {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.opcion-grupo label {
+    font-weight: 600;
+    color: #5d4037;
+    min-width: 150px; /* Da espacio a las etiquetas largas */
+}
+
+/* Estilo para los campos de entrada */
+.opcion-grupo select, .opcion-grupo input[type="number"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1;
+    max-width: 250px; 
+    appearance: none; /* Elimina estilos nativos de select */
+    background-color: #fff;
+}
+
+.boton-comprar {
+    background-color: #5d4037;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 15px;
+}
+.boton-comprar:hover {
+    background-color: #3e2723;
+}
+.boton-comprar:active {
+    transform: scale(0.98);
+}
+.boton-comprar:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------- */
+/* --- PRODUCTOS RELACIONADOS 🎁 --- */
+/* ---------------------------------------------------- */
+.seccion-relacionados h2 {
+    color: #5d4037;
+    font-family: 'Playfair Display', serif;
+    margin-top: 30px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.catalogo-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.producto-card {
+    text-align: center;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.producto-card h3 {
+    font-size: 1.2em;
+    color: #5d4037;
+    margin: 5px 0 5px 0;
+}
+
+.producto-card .precio {
+    font-weight: bold;
+    color: #a1887f;
+    margin-bottom: 10px;
+}
+
+.producto-card .descripcion {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Asegura que todas las descripciones ocupen el mismo espacio */
+    line-height: 1.4;
+}
+
+.producto-card .boton-comprar {
+    margin-top: auto; /* Empuja el botón al final de la tarjeta */
+    width: 100%;
+    padding: 10px;
+}
+
+/* ---------------------------------------------------- */
+/* --- SECCIÓN DE CARRITO DE COMPRA 🛒 --- */
+/* ---------------------------------------------------- */
+.seccion-carrito-compra h2 {
+    text-align: center;
+    color: #5d4037;
+    font-family: 'Playfair Display', serif;
+    margin-top: 30px;
+    font-size: 2em;
+}
+
+.carrito-tabla {
+    overflow-x: auto;
+    margin-bottom: 30px;
+    border: 1px solid #ddd; 
+    border-radius: 8px;
+}
+
+.carrito-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Mínimo para asegurar la visibilidad de las columnas */
+}
+
+.carrito-tabla th, .carrito-tabla td {
+    padding: 12px 10px; 
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap; /* Evita que el contenido de las celdas se rompa */
+}
+
+.carrito-tabla th {
+    background-color: #5d4037; 
+    color: white;
+    font-weight: 600;
+}
+
+.carrito-tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.boton-eliminar-carrito {
+    background: none;
+    border: none;
+    color: #c62828; 
+    cursor: pointer;
+    font-size: 1.2em; 
+    transition: color 0.2s;
+}
+.boton-eliminar-carrito:hover {
+    color: #e53935;
+}
+
+
+/* Resumen de Totales y Formulario de Pago */
+.resumen-totales {
+    max-width: 400px;
+    margin-left: auto;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #fcfcfc; 
+}
+
+.resumen-totales h3 {
+    color: #5d4037;
+    margin-top: 0;
+}
+
+.totales-linea {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px; 
+    font-size: 1.05em;
+}
+
+.total-final {
+    border-top: 2px solid #a1887f; /* Línea de separación con color acento */
+    padding-top: 10px;
+    margin-top: 10px;
+}
+.total-final h4 {
+    color: #5d4037;
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.formulario-pago {
+    max-width: 400px;
+    margin-right: auto;
+    margin-top: 40px;
+}
+
+.formulario-pago label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #5d4037;
+}
+
+.formulario-pago input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#boton-pagar {
+    width: 100%;
+}
+
+
+/* ---------------------------------------------------- */
+/* --- PIE DE PÁGINA 📜 --- */
+/* ---------------------------------------------------- */
+.footer {
+    text-align: center;
+    padding: 25px 5%;
+    background-color: #3e2723;
+    color: white;
+    font-size: 0.9em;
+    margin-top: 30px;
+}
+
+/* ---------------------------------------------------- */
+/* --- RESPONSIVE 📱 --- */
+/* ---------------------------------------------------- */
+@media (max-width: 900px) {
+    .producto-info-container {
+        flex-direction: column;
+    }
+    .producto-imagen-principal {
+        flex-basis: 100%;
+        text-align: center;
+    }
+    .producto-imagen-principal img {
+        max-width: 80%; /* Ajusta la imagen en el centro */
+    }
+    .informacion-compra {
+        flex-basis: 100%;
+        margin-top: 20px;
+    }
+    .resumen-totales, .formulario-pago {
+        margin-left: 0;
+        margin-right: auto;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .menu {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        width: 100%; /* Ocupa todo el ancho */
+        justify-content: space-between;
+    }
+    .iconos-header {
+        margin-left: auto;
+        margin-top: 15px;
+        width: 100%; 
+        justify-content: flex-end; 
+    }
+    
+    .opcion-grupo label {
+        min-width: 100px; /* Reduce el ancho mínimo de la etiqueta */
+    }
+    .opcion-grupo select, .opcion-grupo input[type="number"] {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        display: none; /* Oculta el nombre JOLI para más espacio */
+    }
+    .producto-imagen-principal img {
+        max-width: 100%;
+    }
+    .menu {
+        gap: 15px; /* Reduce el espacio entre ítems del menú */
+    }
+}
+/* ---------------------------------------------------- */
+/* --- PÁGINA DE CONTACTO (Específicos) --- */
+/* ---------------------------------------------------- */
+
+.seccion-contacto {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.seccion-contacto h2 {
+    font-family: 'Playfair Display', serif;
+    color: #5d4037;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.introduccion {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+/* Estructura de dos columnas */
+.contenedor-grid-contacto {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Formulario más grande que la info */
+    gap: 40px;
+}
+
+.columna-formulario h3, .columna-info h3 {
+    color: #a1887f; /* Color de acento para los subtítulos */
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Estilos del Formulario */
+.formulario-contacto .grupo-control {
+    margin-bottom: 20px;
+}
+
+.formulario-contacto label {
+    display: block;
+    font-weight: 600;
+    color: #5d4037;
+    margin-bottom: 8px;
+}
+
+.formulario-contacto input[type="text"],
+.formulario-contacto input[type="email"],
+.formulario-contacto select,
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto select:focus,
+.formulario-contacto textarea:focus {
+    border-color: #a1887f;
+    outline: none;
+}
+
+.formulario-contacto textarea {
+    resize: vertical;
+}
+
+.boton-enviar {
+    background-color: #5d4037;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.boton-enviar:hover {
+    background-color: #3e2723;
+}
+
+/* ---------------------------------------------------- */
+/* --- CONTENIDO PRINCIPAL Y SECCIÓN DE CONTACTO 📧 --- */
+/* ---------------------------------------------------- */
+
+/* Contenedor principal de la página (dentro de <main>) */
+.seccion-contacto {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra suave para destacar */
+}
+
+.seccion-contacto h2 {
+    font-family: 'Playfair Display', serif;
+    color: #5d4037; /* Marrón oscuro principal */
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.introduccion {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+/* Estructura de dos columnas usando Grid */
+.contenedor-grid-contacto {
+    display: grid;
+    /* 2fr 1fr significa que la primera columna (formulario) es el doble de ancha que la segunda */
+    grid-template-columns: 2fr 1fr; 
+    gap: 40px;
+}
+
+.columna-formulario h3, .columna-info h3 {
+    color: #a1887f; /* Marrón claro de acento */
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* --- Estilos del Formulario --- */
+
+.formulario-contacto .grupo-control {
+    margin-bottom: 20px;
+}
+
+.formulario-contacto label {
+    display: block;
+    font-weight: 600;
+    color: #5d4037;
+    margin-bottom: 8px;
+}
+
+.formulario-contacto input[type="text"],
+.formulario-contacto input[type="email"],
+.formulario-contacto select,
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto select:focus,
+.formulario-contacto textarea:focus {
+    border-color: #a1887f; /* Borde al enfocarse */
+    outline: none;
+}
+
+.formulario-contacto textarea {
+    resize: vertical;
+}
+
+.boton-enviar {
+    background-color: #5d4037;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.boton-enviar:hover {
+    background-color: #3e2723;
+}
+
+/* --- Estilos de Información de Contacto --- */
+
+.info-detalles {
+    margin-bottom: 20px;
+    padding: 10px;
+    /* Ajuste para que el borde se vea bien */
+    border-left: 3px solid #a1887f; 
+}
+
+.info-detalles p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.info-detalles strong {
+    color: #3e2723;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.info-detalles a {
+    color: #a1887f;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.info-detalles a:hover {
+    color: #5d4037;
+    text-decoration: underline;
+}
+
+/* Estilos para el Mapa */
+.mapa-placeholder {
+    margin-top: 30px;
+    }
+
+/* Opcional: Estilo para la fuente del footer */
+.footer {
+    padding: 20px 0;
+    background-color: #f7f3f0; /* Fondo suave para el pie de página */
+    text-align: center;
+}
+
+
+/* ==================================================== */
+/* ESTILOS PARA LA SECCIÓN DE REDES SOCIALES (CONTACTO) */
+/* ==================================================== */
+
+.seccion-redes-contacto {
+    /* Centra todo el contenido de la sección */
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 30px;
+    /* Fondo y borde suave para destacar la sección */
+    background-color: #ffffff; 
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    border: 1px solid #f7f3f0;
+}
+
+.seccion-redes-contacto h2 {
+    color: #5d4037; /* Marrón Oscuro */
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+}
+
+.seccion-redes-contacto p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.social-links-contacto {
+    /* Contenedor de los íconos */
+    display: flex;
+    justify-content: center; /* Centra los íconos horizontalmente */
+    gap: 15px; /* Espacio entre los íconos */
+}
+
+.social-links-contacto a {
+    /* Estilo del Círculo base */
+    display: inline-block;
+    width: 50px; 
+    height: 50px;
+    line-height: 50px; /* Centra el ícono verticalmente */
+    text-align: center;
+    border-radius: 50%; /* Hace que el fondo sea un círculo */
+    
+    background-color: #f7f3f0; /* Fondo muy claro */
+    color: #5d4037; /* Color del ícono (Marrón Joli) */
+    font-size: 24px;
+    
+    /* Transiciones suaves para el efecto hover */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Efecto al pasar el ratón (Hover) */
+.social-links-contacto a:hover {
+    background-color: #ff9800; /* Fondo Naranja/Ámbar (Color secundario) */
+    color: white; /* Color blanco para el ícono */
+    transform: scale(1.15) rotate(5deg); /* Hace que el ícono crezca y rote ligeramente */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+
+/* ==================================== */
+/* 1. LAYOUT DEL DETALLE DEL PRODUCTO */
+/* ==================================== */
+
+.producto-detalle-pagina {
+    /* Usamos Flexbox para organizar la imagen y la información principal */
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos salten de línea en pantallas pequeñas */
+    gap: 40px; /* Espacio entre los bloques principales (imagen y detalles) */
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Contenedor de la información principal (aquí iría la descripción y los selectores) */
+.producto-info-container {
+    flex: 1; /* Ocupa el espacio restante después de la imagen */
+    min-width: 300px; /* Asegura que la sección no sea demasiado estrecha */
+}
+
+/* Imagen Principal */
+.producto-imagen-principal {
+    flex-basis: 400px; /* Le damos un ancho fijo a la imagen en pantallas grandes */
+    text-align: center;
+}
+
+.producto-imagen-principal img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================================== */
+/* 2. ESTILO DEL BADGE DE ENVÍO GRATIS */
+/* ==================================== */
+
+/* El badge de ENVÍO GRATIS que colocaste en el <main> */
+.badge-oferta {
+    /* Aquí se reutilizan los estilos que ya creamos para promociones */
+    background-color: #5d4037; /* Marrón de JOLI */
+    color: #fffaf0; 
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 25px !important; /* Importante para asegurar que se separe */
+    display: block; /* Ocupa todo el ancho */
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.5);
+}
+
+
+/* ==================================== */
+/* 3. ESTILOS DE PRODUCTO RELACIONADO (Card) */
+/* ==================================== */
+
+/* Estilo para la tarjeta de producto relacionada (la de 'manzanilla') */
+.producto-card {
+    background-color: #f7f3f0; /* Fondo más claro para distinguirla de la principal */
+    border: 1px solid #ff9800; /* Borde de acento naranja */
+    border-radius: 8px;
+    padding: 20px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.producto-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+/* Asegura que el botón de la tarjeta relacionada funcione */
+.boton-agregar-relacionado {
+    /* Reutiliza el estilo base de .boton-comprar */
+    margin-top: 15px;
+}
+
+/* ==================================== */
+/* 4. MEDIOS Y RESPONSIVE (Móviles) */
+/* ==================================== */
+
+@media (max-width: 800px) {
+    .producto-detalle-pagina {
+        flex-direction: column; /* Apila imagen e info en móviles */
+        padding: 15px;
+    }
+    
+    .producto-imagen-principal,
+    .producto-info-container {
+        flex-basis: 100%; /* Ocupan todo el ancho */
+    }
+}
+
+
+/* ==================================== */
+/* 3. ESTILOS DE PRODUCTO RELACIONADO (Card) */
+/* (Ahora con cambio de color y animación de visibilidad) */
+/* ==================================== */
+
+.producto-card {
+    background-color: #f7f3f0;
+    border: 1px solid #ff9800; 
+    border-radius: 8px;
+    padding: 20px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Propiedades de Visibilidad y Transición */
+    opacity: 1;
+    transition: opacity 0.8s ease-in-out; /* Controla la suavidad del aparecer/desaparecer */
+    
+    /* ¡NUEVO!: Animación de Cambio de Color */
+    /* El nombre 'color-flash' (que definimos abajo) se repite cada 4 segundos */
+    animation: color-flash 4s infinite; 
+}
+
+/* Regla CSS que define la animación 'color-flash' */
+@keyframes color-flash {
+    0% {
+        background-color: #f7f3f0; /* Color base (Cremoso) */
+        border-color: #ff9800;     /* Borde Naranja */
+    }
+    50% {
+        background-color: #ffcc80; /* Color intermedio (Naranja claro) */
+        border-color: #5d4037;     /* Borde Marrón */
+    }
+    100% {
+        background-color: #f7f3f0; /* Vuelve al color base */
+        border-color: #ff9800;
+    }
+}
+
+/* Clase para ocultar la tarjeta completa (necesaria para el JavaScript) */
+.producto-card.hidden-card {
+    opacity: 0;
+}
+
+/* ==================================== */
+/* ESTILO PARA EL BADGE DE ENVÍO GRATIS FLASH */
+/* ==================================== */
+
+.badge-envio-flash {
+    /* Estilos base: Tomados del badge-promocion */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    
+    /* Propiedades para el parpadeo */
+    animation: envio-color-flash 2s infinite alternate; /* Alterna el color cada 2 segundos */
+    transition: background-color 0.5s; /* Suaviza el cambio de color */
+}
+
+/* Regla CSS que define la animación de parpadeo */
+/* ==================================== */
+/* ESTILO PARA EL BADGE DE ENVÍO GRATIS FLASH */
+/* ==================================== */
+
+/* Regla CSS que define la animación de parpadeo */
+@keyframes envio-color-flash {
+    
+    /* Estado 0% (Fondo Marrón: Necesita letra clara) */
+    0% {
+        background-color: var(--color-principal); /* Fondo Marrón Joli */
+        box-shadow: 0 0 15px 3px rgba(93, 64, 55, 0.7);
+        color: white; /* Letra BLANCA (Alto Contraste) */ 
+    }
+    
+    /* Estado 100% (Fondo Naranja: Necesita letra oscura) */
+    100% {
+        background-color: var(--color-secundario); /* Fondo Naranja/Ámbar */
+        box-shadow: 0 0 15px 3px rgba(255, 152, 0, 0.7);
+        color: var(--color-principal); /* ¡NUEVO! Letra Marrón oscuro Joli */
+    }
+}
+    /* Punto inicial de la animación (Se mostrará el Marrón) */
+   /* ESTILO PARA EL BADGE DE ENVÍO GRATIS FLASH */
+.badge-envio-flash {
+    /* Estilos base */
+    color: white; 
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    
+    /* ¡NECESARIO! La propiedad que aplica la animación */
+    animation: envio-color-flash 2s infinite alternate; 
+    transition: background-color 0.5s; 
+}
+/* Definición de la animación de cambio de color */
+@keyframes envio-color-flash {
+    
+    /* Estado 0% (Fondo Marrón: Letra Blanca) */
+    0% {
+        background-color: var(--color-principal); /* Fondo Marrón Joli */
+        box-shadow: 0 0 15px 3px rgba(93, 64, 55, 0.7);
+        color: white; /* Letra Blanca */ 
+    }
+    
+    /* Estado 100% (Fondo Naranja: Letra Marrón) */
+    100% {
+        background-color: var(--color-secundario); /* Fondo Naranja/Ámbar */
+        box-shadow: 0 0 15px 3px rgba(255, 152, 0, 0.7);
+        color: var(--color-principal); /* Letra Marrón Joli */
+    }
+}
+/* Estilo para el ícono del reloj de arena */
+.badge-envio-flash .fas {
+    margin-right: 8px; 
+}
+
+
+/* ==================================== */
+/* MODAL/LIGHTBOX PARA IMAGEN COMPLETA */
+/* ==================================== */
+
+/* El Modal (Fondo negro semi-transparente) */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; 
+    z-index: 20; /* Asegura que esté por encima de todo lo demás (Header tiene z-index 10) */
+    padding-top: 60px; /* Espacio desde arriba */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; /* Habilita el scroll si la imagen es muy grande */
+    background-color: rgb(0,0,0); 
+    background-color: rgba(0,0,0,0.9); /* Negro con 90% de opacidad */
+}
+
+/* El botón de cerrar (la X) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #ff9800; /* Naranja JOLI al pasar el mouse */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* El contenido del Modal (La imagen) */
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+/* Animación de entrada (para que aparezca suavemente) */
+@keyframes zoom {
+    from {transform: scale(0.1)} 
+    to {transform: scale(1)}
+}
+
+/* Responsive para pantallas pequeñas */
+@media only screen and (max-width: 700px){
+    .modal-content {
+        width: 100%;
+    }
+}

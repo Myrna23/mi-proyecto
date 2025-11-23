@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos JOLI - Galería de Jabones Artesanales</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="header"> 
+        <div class="logo">
+            <a href="joli.html">
+                <img src="logo/Jabón artesanal joli.jpg" alt="Logo de JOLI, jabones artesanales">
+            </a>
+            <h1>Joli</h1> 
+        </div> <nav aria-label="Navegación principal del sitio">
+            <ul class="menu">
+                <li><a href="joli.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="sobre-nosotros.html">Sobre nosotros</a> 
+                    <ul class="submenu">
+                        <li><a href="nuestra-historia.html">Nuestra historia</a></li> 
+                        <li><a href="valores.html">Valores</a></li>
+                        <li><a href="equipo.html">Equipo</a></li>
+                    </ul>
+                </li>
+                <li><a href="productos.html" aria-current="page">Productos</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                
+                <li class="cart-icon-container">
+                    <a href="carrito.html" aria-label="Ver carrito de compras">
+                        <i class="fas fa-shopping-cart"></i> 
+                        <span id="contador-carrito" class="badge">0</span> 
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main> 
+        <hr>
+        
+        <section class="seccion-relacionados">
+            <h2>Productos Relacionados</h2>
+            <div class="catalogo-productos">
+                
+              <div class="producto-card">
+                <img src="jabones/manzanilla.png" alt="Jabón Joli Caléndula y Manzanilla Calmante" />
+                <h3>Jabón Joli Mimo Calmante</h3>
+                <p class="precio">$65 MXN</p>
+                <p class="descripcion">
+                    🌼 **Dúo Hipoalergénico:** Formulado para pieles **sensibles**. La Caléndula y la Manzanilla alivian el enrojecimiento y aportan suavidad.
+                </p>
+                <button class="boton-agregar-relacionado boton-comprar"
+                        data-id="jabon-calendula-card"
+                        data-nombre="Jabón Joli Mimo Calmante"
+                        data-precio="65"
+                        data-fragancia="Caléndula y Manzanilla">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <div class="producto-card">
+                <img src="jabones/menta.png" alt="Jabón Joli Menta Vigorizante" />
+                <h3>Jabón Joli Menta Vigorizante</h3>
+                <p class="precio">$65 MXN</p>
+                <p class="descripcion">
+                    🍃 **Fresco Despertar:** El toque helado de la **Menta** con notas de Eucalipto. Ideal para después del ejercicio o para empezar el día con energía.
+                </p>
+                <button class="boton-agregar-relacionado boton-comprar"
+                        data-id="jabon-menta-card"
+                        data-nombre="Jabón Joli Menta Vigorizante"
+                        data-precio="65"
+                        data-fragancia="Menta y Eucalipto">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <div class="producto-card">
+                <img src="jabones/naranja.png" alt="Jabón Joli Cítricos Revitalizantes" />
+                <h3>Jabón Joli Cítricos Revitalizantes</h3>
+                <p class="precio">$65 MXN</p>
+                <p class="descripcion">
+                    🍊 **Explosión de Energía:** Mezcla vibrante de Naranja y Limón. Propiedades **astringentes** naturales para equilibrar la piel grasa y aportar luminosidad.
+                </p>
+                <button class="boton-agregar-relacionado boton-comprar"
+                        data-id="jabon-citricos-card"
+                        data-nombre="Jabón Joli Cítricos Revitalizantes"
+                        data-precio="65"
+                        data-fragancia="Cítricos">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <div class="producto-card">
+                <img src="jabones/romero.png" alt="Jabón Joli Romero Purificante" />
+                <h3>Jabón Joli Romero Purificante</h3>
+                <p class="precio">$65 MXN</p>
+                <p class="descripcion">
+                    🌿 **Detox y Equilibrio:** El Romero tonifica y la **Arcilla Verde** absorbe el exceso de grasa y purifica los poros. Ideal para pieles **mixtas o grasas**.
+                </p>
+                <button class="boton-agregar-relacionado boton-comprar"
+                        data-id="jabon-romero-card"
+                        data-nombre="Jabón Joli Romero Purificante"
+                        data-precio="65"
+                        data-fragancia="Romero y Arcilla Verde">
+                    Añadir al Carrito
+                </button>
+            </div>
+                
+            </div>
+        </section>
+        
+        <hr>
+
+        </main> 
+
+    <footer class="footer">
+        <p>© 2025 JOLI — Jabones artesanales desde Sinaloa, México.</p>
+    </footer>
+
+    
+    <script>
+        // ----------------------------------------------------
+        // CONFIGURACIÓN Y UTILIDADES DEL CARRITO
+        // ----------------------------------------------------
+
+        const PRECIO_UNITARIO = 65; // El precio de un jabón es $65 MXN
+        const CART_STORAGE_KEY = 'joli_shopping_cart'; // Clave para guardar en el navegador
+        // const COSTO_ENVIO = 80.00; // Ya no es necesario en esta página
+
+        /**
+         * Recupera el carrito guardado en localStorage o devuelve un array vacío.
+         * @returns {Array} El contenido del carrito.
+         */
+        function getCart() {
+            try {
+                const cartJSON = localStorage.getItem(CART_STORAGE_KEY);
+                return cartJSON ? JSON.parse(cartJSON) : [];
+            } catch (e) {
+                console.error("Error al recuperar el carrito:", e);
+                return [];
+            }
+        }
+
+        /**
+         * Guarda el contenido del carrito en localStorage.
+         * @param {Array} cart - El array actualizado del carrito.
+         */
+        function saveCart(cart) {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        /**
+         * Actualiza el número que se muestra en el ícono del carrito.
+         */
+        function updateCartCounter() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.cantidad, 0);
+            
+            // CORRECCIÓN: Usar getElementById para que coincida con el HTML (id="contador-carrito")
+            const counterElement = document.getElementById('contador-carrito');
+            
+            if (counterElement) {
+                counterElement.textContent = totalItems;
+                 // Mostrar u ocultar el círculo del contador
+                counterElement.style.display = totalItems > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        // Se eliminaron las funciones 'removeItemFromCart', 'renderCart' y 'handleCheckout' ya que solo pertenecen a carrito.html
+        
+        // ----------------------------------------------------
+        // MANEJADORES DE EVENTOS
+        // ----------------------------------------------------
+
+        // Se eliminó la función handleAddToCart porque no hay formulario de producto principal en esta vista.
+
+        /**
+         * Añadir Producto Relacionado (siempre 1 unidad).
+         */
+        function handleAddRelatedToCart() {
+            // 'this' se refiere al botón que fue clickeado
+            const id = this.dataset.id;
+            const nombre = this.dataset.nombre;
+            const precioUnitario = parseFloat(this.dataset.precio);
+            const fragancia = this.dataset.fragancia;
+            const cantidad = 1;
+
+            const newItem = {
+                id: id,
+                nombre: nombre,
+                fragancia: fragancia,
+                precioUnitario: precioUnitario,
+                cantidad: cantidad,
+                total: precioUnitario * cantidad
+            };
+
+            let cart = getCart();
+            const existingItemIndex = cart.findIndex(item => item.fragancia === fragancia);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].cantidad += cantidad;
+                cart[existingItemIndex].total = cart[existingItemIndex].precioUnitario * cart[existingItemIndex].cantidad;
+            } else {
+                cart.push(newItem);
+            }
+
+            saveCart(cart);
+            updateCartCounter(); // Actualiza el número en el ícono del header
+            
+            alert(`${cantidad} x ${fragancia} añadidos al carrito. ¡Rápido y listo!`);
+
+            this.disabled = true;
+            setTimeout(() => { this.disabled = false; }, 1000);
+        }
+        
+        // ----------------------------------------------------
+        // INICIALIZACIÓN
+        // ----------------------------------------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Listener para los botones de productos relacionados
+            document.querySelectorAll('.boton-agregar-relacionado').forEach(button => {
+                button.addEventListener('click', handleAddRelatedToCart);
+            });
+            
+            // 2. Asegura que el contador se muestre correctamente al cargar la página
+            updateCartCounter();
+        });
+    </script>
+    <div id="imageModal" class="modal">
+    <span class="close-btn">&times;</span>
+    <img class="modal-content" id="fullImage">
+    <div id="caption" class="caption"></div>
+</div>
+<script>
+    // ... (Tu código de inicialización y efectos flash va aquí) ...
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // ... (Tu código de inicialización existente) ...
+
+
+        // ====================================
+        // 3. FUNCIONALIDAD DE LIGHTBOX/MODAL
+        // ====================================
+
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById("fullImage");
+        const captionText = document.getElementById("caption");
+        const closeBtn = document.querySelector('.close-btn');
+
+        // Función para abrir el modal al hacer click en cualquier imagen de la tarjeta
+        document.querySelectorAll('.producto-card img').forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = "block";
+                // Usa el atributo 'src' de la imagen pequeña para la grande
+                modalImg.src = this.src; 
+                // Usa el atributo 'alt' de la imagen pequeña como descripción
+                captionText.innerHTML = this.alt; 
+            });
+        });
+
+        // Evento para cerrar el modal al hacer clic en la X
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Evento para cerrar el modal al hacer clic en cualquier parte del fondo negro
+        modal.onclick = function(event) {
+            // Asegura que solo se cierre si se hace clic fuera de la imagen
+            if (event.target === modal) { 
+                modal.style.display = "none";
+            }
+        }
+        
+    });
+
+</script>
+</body>
+</html>

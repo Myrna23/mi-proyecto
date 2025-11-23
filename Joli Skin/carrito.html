@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JOLI - Tu Carrito de Compras</title>
+    <link rel="stylesheet" href="style.css" /> 
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        </header>
+
+    <main class="carrito-container">
+        <h1>Tu Carrito de Compras</h1>
+
+        <section class="carrito-tabla"> 
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Fragancia</th>
+                        <th>Precio Unitario</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-carrito-body">
+                    </tbody>
+            </table>
+        </section>
+
+        <p id="carrito-vacio-mensaje" style="text-align: center; margin-top: 30px; display: none;">
+            Tu carrito está vacío. ¡Añade algunos jabones JOLI!
+        </p>
+        
+        <section class="resumen-y-acciones">
+            <div class="resumen-totales">
+                <h3>Resumen de la Orden</h3>
+                
+                <div class="totales-linea">
+                    <p>Subtotal:</p>
+                    <p><span id="carrito-subtotal">$0.00 MXN</span></p>
+                </div>
+                
+                <div class="total-final totales-linea">
+                    <h4>Total a Pagar:</h4>
+                    <h4><span id="carrito-total">$0.00 MXN</span></h4>
+                </div>
+                
+                <a href="pago.html" id="boton-checkout" class="boton-comprar" style="display: none; text-align: center; margin-top: 15px;">
+                    Proceder al Pago
+                </a>
+                
+                <button id="boton-seguir-comprando" onclick="window.location.href='Productos.html'" class="boton-secundario" style="margin-top: 10px;">
+                    Seguir Comprando
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        </footer>
+
+
+    <script>
+        // ----------------------------------------------------
+        // FUNCIONES BASE Y CONSTANTES
+        // ----------------------------------------------------
+        const PRECIO_UNITARIO = 65; 
+        const CART_STORAGE_KEY = 'joli_shopping_cart'; 
+
+        /** Recupera el carrito guardado. */
+        function getCart() {
+            try {
+                const cartJSON = localStorage.getItem(CART_STORAGE_KEY);
+                // Aseguramos que el resultado sea un array si es nulo o inválido
+                return Array.isArray(JSON.parse(cartJSON)) ? JSON.parse(cartJSON) : [];
+            } catch (e) {
+                console.error("Error al recuperar el carrito:", e);
+                return [];
+            }
+        }
+
+        /** Guarda el carrito. */
+        function saveCart(cart) {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        /** Actualiza el número que se muestra en el ícono del carrito (en el header). */
+        function updateCartCounter() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.cantidad, 0); 
+            // Buscamos el elemento por su clase CSS
+            const counterElement = document.querySelector('.contador-carrito');
+            if (counterElement) {
+                counterElement.textContent = totalItems;
+                // Ocultar si está vacío para limpiar la UI
+                counterElement.style.display = totalItems > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        // ----------------------------------------------------
+        // FUNCIONES ESPECÍFICAS DE LA PÁGINA CARRITO
+        // ----------------------------------------------------
+
+        /** Formatea un número a moneda MXN. */
+        function formatCurrency(amount) {
+            return `$${parseFloat(amount).toFixed(2)} MXN`;
+        }
+
+        /** Dibuja toda la tabla del carrito y actualiza los totales. */
+        function renderCart() {
+            const cart = getCart();
+            const tbody = document.getElementById('tabla-carrito-body');
+            const totalElement = document.getElementById('carrito-total');
+            const subtotalElement = document.getElementById('carrito-subtotal');
+            const checkoutButton = document.getElementById('boton-checkout');
+            const emptyMessage = document.getElementById('carrito-vacio-mensaje');
+            const tablaContainer = document.querySelector('.carrito-tabla'); // Contenedor de la tabla
+
+            // Verificación de elementos
+            if (!tbody || !totalElement || !subtotalElement || !checkoutButton || !emptyMessage || !tablaContainer) return;
+
+            tbody.innerHTML = ''; 
+            let totalCompra = 0;
+
+            if (cart.length === 0) {
+                // Mostrar mensaje de vacío y ocultar secciones
+                emptyMessage.style.display = 'block';
+                checkoutButton.style.display = 'none';
+                tablaContainer.style.display = 'none'; 
+                document.querySelector('.resumen-totales').style.display = 'none';
+                totalElement.textContent = formatCurrency(0);
+                subtotalElement.textContent = formatCurrency(0);
+                updateCartCounter();
+                return;
+            }
+
+            // Ocultar mensaje de vacío y mostrar secciones
+            emptyMessage.style.display = 'none';
+            checkoutButton.style.display = 'block';
+            tablaContainer.style.display = 'block';
+            document.querySelector('.resumen-totales').style.display = 'block';
+
+
+            cart.forEach((item, index) => {
+                // *** CORRECCIÓN CLAVE ***
+                // 1. Forzamos el precio unitario a usar la constante (65) para consistencia.
+                item.precioUnitario = PRECIO_UNITARIO; 
+                
+                const itemTotal = item.cantidad * item.precioUnitario;
+                totalCompra += itemTotal;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.nombre}</td>
+                    <td>${item.fragancia}</td>
+                    <td>${formatCurrency(item.precioUnitario)}</td>
+                    <td>
+                        <input type="number" 
+                               value="${item.cantidad}" 
+                               min="1" 
+                               data-index="${index}"
+                               class="input-cantidad"
+                               onchange="updateQuantity(this)">
+                    </td>
+                    <td>${formatCurrency(itemTotal)}</td>
+                    <td>
+                        <button class="boton-eliminar-carrito" data-index="${index}" onclick="removeItem(this)">
+                            <i class="material-icons">delete</i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Actualizar totales y contador
+            subtotalElement.textContent = formatCurrency(totalCompra);
+            totalElement.textContent = formatCurrency(totalCompra); 
+            saveCart(cart); // Guardamos la versión con el precio corregido (si aplicó)
+            updateCartCounter(); 
+        }
+
+        /** Actualiza la cantidad de un ítem en el carrito. */
+        function updateQuantity(input) {
+            const index = parseInt(input.dataset.index, 10);
+            let newQuantity = parseInt(input.value, 10);
+            
+            // Validación de cantidad: debe ser un número entero > 0
+            if (newQuantity < 1 || isNaN(newQuantity)) {
+                newQuantity = 1; // Forzamos a 1
+                input.value = 1;
+            }
+
+            const cart = getCart();
+
+            // Verificamos que el índice sea válido
+            if (index >= 0 && index < cart.length) {
+                cart[index].cantidad = newQuantity;
+                saveCart(cart);
+                renderCart(); // Vuelve a dibujar para actualizar totales
+            } else {
+                 console.error("Índice de carrito inválido:", index);
+            }
+        }
+
+        /** Elimina un ítem del carrito. */
+        function removeItem(button) {
+            const index = parseInt(button.dataset.index, 10);
+            let cart = getCart();
+            
+            if (index >= 0 && index < cart.length) {
+                // Eliminar 1 elemento en la posición 'index'
+                cart.splice(index, 1); 
+                
+                saveCart(cart);
+                renderCart(); // Vuelve a dibujar la tabla para reflejar el cambio
+            } else {
+                 console.error("Índice de carrito inválido:", index);
+            }
+        }
+
+        // ----------------------------------------------------
+        // INICIALIZACIÓN
+        // ----------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jabones JOLI - Detalle de Producto</title>
+    <link rel="stylesheet" href="style.css" /> 
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="joli.html">
+                <img src="logo/Jabón artesanal joli.jpg" alt="Logo de la compañía JOLI">
+            </a>
+            <h1>JOLI</h1>
+        </div>
+       
+        
+
+  
+
+        <nav aria-label="Navegación principal del sitio">
+            <ul class="menu">
+
+
+                <li><a href="joli.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="sobre nosotros.html">Sobre nosotros</a>
+                    <ul class="submenu">
+                        <li><a href="Nuestra historia.html">Nuestra historia</a></li>
+                        <li><a href="Valores.html">Valores</a></li>
+                        <li><a href="equipo.html">Equipo</a></li>
+                    </ul>
+                </li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <div class="iconos-header">
+            <a href="carrito.html" class="carrito-enlace" aria-label="Ver carrito de compras">
+                <i class="material-icons">shopping_cart</i>
+                <span class="contador-carrito">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        </header>
+
+<main>
+   <span class="badge-promocion badge-envio-flash" style="display: block; text-align: center; margin-bottom: 20px;">
+    <i class="fas fa-hourglass-half"></i> ¡ENVÍO GRATIS!
+</span>
+    <article class="producto-detalle-pagina">
+        
+        <section class="producto-info-container">
+            
+            <div class="producto-imagen-principal">
+                <img src="imagenes/yu.jpg" alt="Jabón de glicerina, coco y cacao - Producto JOLI" />
+            </div>
+
+            </section> 
+        <div class="producto-card" id="card-manzanilla-flash">
+            <img src="jabones/manzanilla.png" alt="Jabón Joli Caléndula y Manzanilla Calmante" />
+            <h3>Jabón Joli Mimo Calmante <span id="promo-flash" class="badge-promocion hidden">⏳ Últimas Unidades!</span></h3>
+            <p class="precio">$65 MXN</p>
+            <p class="descripcion">
+                🌼 **Dúo Hipoalergénico:** Formulado para pieles **sensibles**. La Caléndula y la Manzanilla alivian el enrojecimiento y aportan suavidad.
+            </p>
+            <button class="boton-agregar-relacionado boton-comprar"
+                    data-id="jabon-calendula-card"
+                    data-nombre="Jabón Joli Mimo Calmante"
+                    data-precio="65"
+                    data-fragancia="Caléndula y Manzanilla">
+                Añadir al Carrito
+            </button>
+        </div>
+
+    </article> 
+    </main>
+   
+
+                <div class="informacion-compra">
+                    <h2>Jabones JOLI - Glicerina, Coco y Cacao</h2>
+                    <p class="precio-unitario">$65 MXN</p>
+                    <p class="descripcion">
+                        Jabones artesanales JOLI de 100g elaborados con ingredientes naturales como aceites esenciales y mantecas. Suaves y beneficiosos para la piel.
+                    </p>
+
+                    <form class="formulario-compra">
+                        <div class="opcion-grupo">
+                            <label for="fragancia">Elige tu fragancia:</label>
+                            <select id="fragancia" name="fragancia" required>
+                                <option value="" disabled selected>-- Selecciona una fragancia --</option>
+                                <option value="lavanda">Lavanda</option>
+                                <option value="coco-vainilla">Coco y Vainilla</option>
+                                <option value="avena-miel">Avena y Miel</option>
+                                <option value="coco-aloevera">Coco y Aloe Vera</option>
+                                <option value="calendula-manzanilla">La Caléndula y la Manzanilla</option>
+                                <option value="menta-eucalipto">Menta y Eucalipto</option>
+                                <option value="naranja-limon">Naranja y Limón</option>
+                                <option value="romero-arcilla">Romero y Arcilla Verde</option>
+                            </select>
+                        </div>
+
+                        <div class="opcion-grupo">
+                            <label for="cantidad">Cantidad:</label>
+                            <select id="cantidad" name="cantidad" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" id="boton-agregar-carrito" class="boton-comprar">
+                            Añadir al Carrito
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </article>
+
+        <hr>
+        
+        <section class="seccion-relacionados">
+            <h2>Otros Jabones que te pueden gustar</h2>
+            <div class="catalogo-productos">
+                
+                <div class="producto-card">
+                    <img src="imagenes/LAVANDA CO.png" alt="Jabón Joli Lavanda" />
+                    <h3>Jabón Joli Lavanda</h3>
+                    <p class="precio">$65 MXN</p>
+                    <p class="descripcion">Relajante jabón de lavanda con aceites esenciales naturales.</p>
+                    <button class="boton-agregar-relacionado boton-comprar"
+                            data-id="jabon-lavanda"
+                            data-nombre="Jabón Joli Lavanda"
+                            data-precio="65"
+                            data-fragancia="Lavanda">
+                        Añadir al Carrito
+                    </button>
+                </div>
+
+                <div class="producto-card">
+                    <img src="imagenes/VAINILLA.png" alt="Jabón Joli Coco y Vainilla" />
+                    <h3>Jabón Joli Coco y Vainilla</h3>
+                    <p class="precio">$65 MXN</p>
+                    <p class="descripcion">Exótica mezcla de coco y vainilla para una piel suave e hidratada.</p>
+                    <button class="boton-agregar-relacionado boton-comprar"
+                            data-id="jabon-coco-vainilla"
+                            data-nombre="Jabón Joli Coco y Vainilla"
+                            data-precio="65"
+                            data-fragancia="Coco y Vainilla">
+                        Añadir al Carrito
+                    </button>
+                </div>
+
+                <div class="producto-card">
+                    <img src="imagenes/JABON MIEL.png" alt="Jabón Joli Avena y Miel" />
+                    <h3>Jabón Joli Avena y Miel</h3>
+                    <p class="precio">$65 MXN</p>
+                    <p class="descripcion">Jabón exfoliante suave con avena natural y miel nutritiva.</p>
+                    <button class="boton-agregar-relacionado boton-comprar"
+                            data-id="jabon-avena-miel"
+                            data-nombre="Jabón Joli Avena y Miel"
+                            data-precio="65"
+                            data-fragancia="Avena y Miel">
+                        Añadir al Carrito
+                    </button>
+                </div>
+                
+                <div class="producto-card">
+                    <img src="imagenes/ALOE VERA.png" alt="Jabón Joli Coco y Aloe Vera" />
+                    <h3>Jabón Joli Coco y Aloe Vera</h3>
+                    <p class="precio">$65 MXN</p>
+                    <p class="descripcion">Dúo hidratante con aloe vera calmante y el toque tropical del coco.</p>
+                    <button class="boton-agregar-relacionado boton-comprar"
+                            data-id="jabon-coco-aloevera-card"
+                            data-nombre="Jabón Joli Coco y Aloe Vera"
+                            data-precio="65"
+                            data-fragancia="Coco y Aloe Vera">
+                        Añadir al Carrito
+                    </button>
+                </div>
+                
+            </div>
+        </section>
+        
+        <hr>
+
+        <section class="seccion-carrito-compra">
+            <h2>🛒 Tu Carrito de Compras</h2>
+            
+            <section class="carrito-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Fragancia</th>
+                            <th>Precio Unitario</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-carrito"> 
+                        </tbody>
+                </table>
+            </section>
+
+            <section class="resumen-totales">
+                <h3>Resumen del Pedido</h3>
+                <div class="totales-linea">
+                    <p>Subtotal:</p>
+                    <p id="subtotal-productos">$0.00 MXN</p> 
+                </div>
+                <div class="totales-linea">
+                    <p>Costo de Envío:</p>
+                    <p id="costo-envio">$80.00 MXN</p> 
+                </div>
+                <hr>
+                <div class="totales-linea total-final">
+                    <h4>TOTAL A PAGAR:</h4>
+                    <h4 id="total-final">$0.00 MXN</h4> 
+                </div>
+            </section>
+            
+            <hr>
+
+            <section class="formulario-pago">
+                <h3>Detalles de Envío</h3>
+                <form id="formulario-envio"> 
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" required>
+                    <button type="submit" id="boton-pagar" class="boton-comprar">
+                        Pagar y Finalizar Compra
+                    </button>
+                </form>
+            </section>
+        </section> 
+    </main> 
+
+    <footer class="footer">
+        <p>© 2025 JOLI — Jabones artesanales desde Sinaloa, México.</p>
+    </footer>
+
+    
+    </script> <script>
+        // ----------------------------------------------------
+        // CONFIGURACIÓN Y UTILIDADES DEL CARRITO
+        // ----------------------------------------------------
+
+        const PRECIO_UNITARIO = 65; // El precio de un jabón es $65 MXN
+        const CART_STORAGE_KEY = 'joli_shopping_cart'; // Clave para guardar en el navegador
+        const COSTO_ENVIO = 80.00; // Constante del costo de envío
+
+        /**
+         * Recupera el carrito guardado en localStorage o devuelve un array vacío.
+         * @returns {Array} El contenido del carrito.
+         */
+        function getCart() {
+            try {
+                const cartJSON = localStorage.getItem(CART_STORAGE_KEY);
+                return cartJSON ? JSON.parse(cartJSON) : [];
+            } catch (e) {
+                console.error("Error al recuperar el carrito:", e);
+                return [];
+            }
+        }
+
+        /**
+         * Guarda el contenido del carrito en localStorage.
+         * @param {Array} cart - El array actualizado del carrito.
+         */
+        function saveCart(cart) {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        /**
+         * Actualiza el número que se muestra en el ícono del carrito.
+         */
+        function updateCartCounter() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.cantidad, 0);
+            
+            const counterElement = document.querySelector('.contador-carrito');
+            if (counterElement) {
+                counterElement.textContent = totalItems;
+            }
+        }
+
+        /**
+         * Elimina un producto del carrito por su fragancia.
+         * @param {string} fragancia - La fragancia del ítem a eliminar.
+         */
+        function removeItemFromCart(fragancia) {
+            let cart = getCart();
+            
+            // Filtramos el array para mantener todos los ítems cuya fragancia NO coincida
+            cart = cart.filter(item => item.fragancia !== fragancia);
+
+            saveCart(cart);
+            updateCartCounter();
+            renderCart(); // Vuelve a dibujar el carrito
+            alert(`Producto ${fragancia} eliminado del carrito.`); 
+        }
+        
+        // ----------------------------------------------------
+        // FUNCIÓN: Renderizar Carrito en la Tabla y Calcular Totales
+        // ----------------------------------------------------
+
+        function renderCart() {
+            const tableBody = document.getElementById('cuerpo-tabla-carrito');
+            const subtotalElement = document.getElementById('subtotal-productos');
+            const totalFinalElement = document.getElementById('total-final');
+
+            if (!tableBody || !subtotalElement || !totalFinalElement) return;
+
+            const cart = getCart();
+            tableBody.innerHTML = ''; // Limpiar la tabla antes de renderizar
+
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                const row = tableBody.insertRow();
+                const cell = row.insertCell();
+                cell.colSpan = 6;
+                cell.textContent = "Tu carrito está vacío. ¡Añade productos!";
+                cell.style.textAlign = 'center';
+            }
+
+            cart.forEach(item => {
+                // Calcular el total por producto
+                const itemTotal = item.precioUnitario * item.cantidad;
+                subtotal += itemTotal;
+
+                // 1. Crear la fila (<tr>)
+                const row = tableBody.insertRow();
+                row.dataset.fragancia = item.fragancia; 
+
+                // 2. Insertar las celdas (<td>)
+                row.insertCell().textContent = item.nombre; 
+                row.insertCell().textContent = item.fragancia;
+                row.insertCell().textContent = `$${item.precioUnitario.toFixed(2)} MXN`;
+                row.insertCell().textContent = item.cantidad;
+                row.insertCell().textContent = `$${itemTotal.toFixed(2)} MXN`;
+
+                // 3. Celda del botón Eliminar
+                const deleteCell = row.insertCell();
+                const deleteButton = document.createElement('button');
+                deleteButton.innerHTML = '<i class="material-icons" aria-label="Eliminar producto">delete_forever</i>';
+                deleteButton.className = 'boton-eliminar-carrito';
+                // Añadir el listener para eliminar
+                deleteButton.addEventListener('click', () => {
+                    removeItemFromCart(item.fragancia); 
+                });
+                deleteCell.appendChild(deleteButton);
+            });
+
+            // 4. Actualizar los totales del resumen
+            const totalPagar = subtotal + COSTO_ENVIO;
+            subtotalElement.textContent = `$${subtotal.toFixed(2)} MXN`;
+            totalFinalElement.textContent = `$${totalPagar.toFixed(2)} MXN`;
+        }
+
+        // ----------------------------------------------------
+        // MANEJADORES DE EVENTOS
+        // ----------------------------------------------------
+
+        /**
+         * Maneja el evento de añadir un producto (principal) al carrito.
+         */
+        function handleAddToCart(event) {
+            event.preventDefault();
+
+            const fraganciaSelect = document.getElementById('fragancia');
+            const cantidadSelect = document.getElementById('cantidad');
+            
+            if (!fraganciaSelect || !cantidadSelect) return;
+
+            const fraganciaValue = fraganciaSelect.value;
+            const cantidad = parseInt(cantidadSelect.value, 10);
+            
+            // Validar la selección de fragancia
+            if (!fraganciaValue) {
+                alert("¡Espera! Por favor, selecciona una fragancia válida.");
+                return; 
+            }
+            
+            const fraganciaLabel = fraganciaSelect.options[fraganciaSelect.selectedIndex].text;
+
+            const newItem = {
+                id: `jabon-${fraganciaValue}`, 
+                nombre: "Jabón JOLI",
+                fragancia: fraganciaLabel,
+                precioUnitario: PRECIO_UNITARIO,
+                cantidad: cantidad,
+                total: PRECIO_UNITARIO * cantidad
+            };
+
+            let cart = getCart();
+            const existingItemIndex = cart.findIndex(item => item.fragancia === fraganciaLabel);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].cantidad += cantidad;
+                cart[existingItemIndex].total = cart[existingItemIndex].precioUnitario * cart[existingItemIndex].cantidad;
+            } else {
+                cart.push(newItem);
+            }
+
+            saveCart(cart);
+            updateCartCounter();
+            renderCart(); // Renderizar después de añadir
+            
+            alert(`${cantidad} x ${fraganciaLabel} añadidos al carrito. ¡Gracias!`);
+
+            const button = document.getElementById('boton-agregar-carrito');
+            if (button) {
+                button.disabled = true;
+                setTimeout(() => { button.disabled = false; }, 1000);
+            }
+        }
+
+        /**
+         * Añadir Producto Relacionado (siempre 1 unidad).
+         */
+        function handleAddRelatedToCart() {
+            // 'this' se refiere al botón que fue clickeado
+            const id = this.dataset.id;
+            const nombre = this.dataset.nombre;
+            const precioUnitario = parseFloat(this.dataset.precio);
+            const fragancia = this.dataset.fragancia;
+            const cantidad = 1;
+
+            const newItem = {
+                id: id,
+                nombre: nombre,
+                fragancia: fragancia,
+                precioUnitario: precioUnitario,
+                cantidad: cantidad,
+                total: precioUnitario * cantidad
+            };
+
+            let cart = getCart();
+            const existingItemIndex = cart.findIndex(item => item.fragancia === fragancia);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].cantidad += cantidad;
+                cart[existingItemIndex].total = cart[existingItemIndex].precioUnitario * cart[existingItemIndex].cantidad;
+            } else {
+                cart.push(newItem);
+            }
+
+            saveCart(cart);
+            updateCartCounter();
+            renderCart(); // Renderizar después de añadir
+            
+            alert(`${cantidad} x ${fragancia} añadidos al carrito. ¡Rápido y listo!`);
+
+            this.disabled = true;
+            setTimeout(() => { this.disabled = false; }, 1000);
+        }
+
+        /**
+         * Maneja el evento de finalizar la compra.
+         */
+        function handleCheckout(event) {
+            event.preventDefault(); 
+            
+            const cart = getCart();
+            const nombreInput = document.getElementById('nombre');
+            
+            if (cart.length === 0) {
+                alert("No puedes finalizar la compra. Tu carrito está vacío.");
+                return;
+            }
+
+            if (!nombreInput.value) {
+                alert("Por favor, introduce tu Nombre Completo para finalizar el pedido.");
+                return;
+            }
+
+            const totalPagar = document.getElementById('total-final').textContent;
+            
+            // Simulación de proceso de pago exitoso
+            alert(`¡Pedido de ${nombreInput.value} realizado con éxito, SOFI! Total a pagar: ${totalPagar}`);
+            
+            // Limpiar el carrito después de la compra
+            localStorage.removeItem(CART_STORAGE_KEY);
+            nombreInput.value = ''; // Limpiar campo de nombre
+            updateCartCounter();
+            renderCart(); // Vuelve a renderizar el carrito vacío
+
+            // Aquí se podría poner un código para redirigir a una página de "Gracias"
+        }
+
+
+        // ----------------------------------------------------
+        // INICIALIZACIÓN
+        // ----------------------------------------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Listener para el formulario de detalle principal
+            const form = document.querySelector('.formulario-compra');
+            if (form) {
+                form.addEventListener('submit', handleAddToCart);
+            }
+
+            // 2. Listener para los botones de productos relacionados
+            document.querySelectorAll('.boton-agregar-relacionado').forEach(button => {
+                button.addEventListener('click', handleAddRelatedToCart);
+            });
+            
+            // 3. Listener para el formulario de pago/envío
+            const envioForm = document.getElementById('formulario-envio');
+            if (envioForm) {
+                envioForm.addEventListener('submit', handleCheckout);
+            }
+
+            // 4. Asegura que el contador y el carrito se muestren correctamente al cargar la página
+            updateCartCounter();
+            renderCart(); 
+        });
+
+        /* ==================================== */
+/* 3. ESTILOS DE PRODUCTO RELACIONADO (Card) */
+/* ==================================== */
+
+
+    // ----------------------------------------------------
+    // INICIALIZACIÓN Y EFECTOS FLASH (CORREGIDO)
+    // ----------------------------------------------------
+
+    /**
+     * Función principal que se ejecuta al cargar la página.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // --- 1. CONFIGURACIÓN DE LISTENERS (Funcionalidad de la Tienda) ---
+        // Se han comentado temporalmente las funciones que pueden no estar definidas.
+        
+        // Listener para el formulario de detalle principal (si existe)
+        const form = document.querySelector('.formulario-compra');
+        if (form) {
+            // form.addEventListener('submit', handleAddToCart); // COMENTADO
+        }
+
+        // Listener para los botones de productos relacionados
+        document.querySelectorAll('.boton-agregar-relacionado').forEach(button => {
+            // button.addEventListener('click', handleAddRelatedToCart); // COMENTADO
+        });
+        
+        // Listener para el formulario de pago/envío
+        const envioForm = document.getElementById('formulario-envio');
+        if (envioForm) {
+            // envioForm.addEventListener('submit', handleCheckout); // COMENTADO
+        }
+
+        // Asegura que el contador y el carrito se muestren correctamente
+        // if (typeof updateCartCounter === 'function') updateCartCounter(); // COMENTADO
+        // if (typeof renderCart === 'function') renderCart(); // COMENTADO
+
+
+        // --- 2. EFECTOS DE APARICIÓN/DESAPARICIÓN (Flash) ---
+
+        try {
+            // A. Control del Badge "Últimas Unidades"
+            const flashPromo = document.getElementById('promo-flash');
+            if (flashPromo) {
+                // Aparece y desaparece cada 3 segundos
+                setInterval(() => {
+                    flashPromo.classList.toggle('hidden'); 
+                }, 3000); 
+            }
+
+            // B. Control de la Imagen Principal
+            const imagenFlash = document.getElementById('producto-imagen-flash');
+            if (imagenFlash) {
+                // La imagen aparece y desaparece cada 5 segundos
+                setInterval(() => {
+                    // Alterna la clase 'hidden-image'
+                    imagenFlash.classList.toggle('hidden-image'); 
+                }, 5000); 
+            }
+
+            // C. Control de la Tarjeta Completa (Manzanilla)
+            const cardFlash = document.getElementById('card-manzanilla-flash');
+            if (cardFlash) {
+                // La tarjeta aparece y desaparece cada 4 segundos
+                setInterval(() => {
+                    // Alterna la clase 'hidden-card' en el DIV completo
+                    cardFlash.classList.toggle('hidden-card'); 
+                }, 4000); 
+            }
+        } catch (error) {
+            // Mantenemos el bloque catch para reportar cualquier error inesperado
+            console.error("Error al iniciar los efectos de flash:", error);
+        }
+    });
+
+</script>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOLI - Tienda Artesanal</title> <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="Joli.HTML"> 
+                <img src="logo/Jabón artesanal joli.jpg" alt="Logo de la compañía Joli">
+            </a>
+            <h1>Joli</h1> 
+        </div>
+
+        <nav aria-label="Navegación principal del sitio">
+            <ul class="menu">
+                <li><a href="joli.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="sobre nosotros.html">Sobre nosotros</a>
+                    <ul class="submenu">
+                        <li><a href="Nuestra historia.html">Nuestra historia</a></li>
+                        <li><a href="Valores.html">Valores</a></li>
+                        <li><a href="equipo.html">Equipo</a></li>
+                    </ul>
+                </li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre nosotros — JOLI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Estilos mínimos para que se vea bien si aún no conectas tu CSS */
+    :root {
+      --bg: #faf7f2;
+      --text: #3b2f2a;
+      --muted: #6b5b53;
+      --brand: #7a5c45;
+      --accent: #a37c5e;
+      --card: #fff;
+    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); color: var(--text); }
+    header { display:flex; align-items:center; justify-content:space-between; padding:14px 22px; background:#f2ede7; border-bottom: 1px solid #e6dfd8; }
+    .logo img { height:50px; }
+    nav ul { list-style:none; display:flex; gap:18px; padding:0; margin:0; }
+    nav a { text-decoration:none; color:var(--text); font-weight:600; }
+    .hero { display:grid; grid-template-columns: 1.1fr 1fr; gap:24px; align-items:center; padding:36px 22px; max-width:1100px; margin:0 auto; }
+    .hero h1 { font-size:2.2rem; margin:0 0 10px; color:var(--brand); }
+    .hero p { color:var(--muted); line-height:1.6; }
+    .hero figure { margin:0; }
+    .hero img { width:100%; border-radius:14px; box-shadow:0 10px 24px rgba(0,0,0,0.08); }
+    .grid { max-width:1100px; margin:24px auto; padding:0 22px; display:grid; gap:22px; }
+    .grid.cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background:var(--card); border:1px solid #ece6df; border-radius:14px; padding:18px; box-shadow:0 6px 16px rgba(0,0,0,0.05); }
+    .card h3 { margin:0 0 8px; font-size:1.2rem; color:var(--brand); }
+    .card p, .card ul { color:var(--muted); line-height:1.6; margin:0; }
+    .card ul { padding-left:18px; }
+    .features { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+    .feature { display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px dashed #e6dfd8; border-radius:12px; padding:14px; }
+    .feature-icon { width:38px; height:38px; border-radius:8px; background: #f5ede6; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent); }
+    .section-title { max-width:1100px; margin:40px auto 12px; padding:0 22px; font-size:1.6rem; color:var(--brand); }
+    .about-cta { max-width:1100px; margin:30px auto; padding:18px 22px; background:#f2ede7; border:1px solid #e6dfd8; border-radius:14px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .about-cta p { margin:0; color:var(--text); }
+    .btn { display:inline-block; background:var(--brand); color:#fff; text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:700; }
+    footer { margin-top:30px; padding:24px 22px; text-align:center; color:var(--muted); }
+  </style>
+</head>
+<body>
+
+ 
+
+  <section class="hero">
+    <div>
+      <h1>Hecho a mano, con corazón</h1>
+      <p>
+        JOLI nace en Sinaloa con una misión sencilla: crear jabones artesanales que celebren lo natural, lo auténtico y lo sostenible. 
+        Cada pieza cuenta una historia de cuidado personal, ingredientes nobles y diseño con alma.
+      </p>
+      <p>
+        Trabajamos en pequeños lotes, escogiendo coco, avena, lavanda y sábila para una experiencia sensorial que nutre tu piel y respeta el entorno.
+      </p>
+    </div>
+    <figure>
+      <img src="imagenes/FOTO JABON.png" alt="Jabones artesanales JOLI sobre fondo cálido con flores y coco"/>
+      <figcaption style="color:#8a7a71; font-size:.9rem; margin-top:6px;">Artesanía, ingredientes honestos y diseño con propósito.</figcaption>
+    </figure>
+  </section>
+
+  <h2 class="section-title">Nuestra esencia</h2>
+  <section class="grid cards" aria-label="Nuestra esencia">
+    <article class="card">
+      <h3>Autenticidad</h3>
+      <p>Diseños florales únicos y procesos transparentes. Lo que ves es lo que es: calidad, honestidad y detalle artesanal.</p>
+    </article>
+    <article class="card">
+      <h3>Ingredientes conscientes</h3>
+      <p>Formulaciones con coco, avena, lavanda y sábila. Sin químicos agresivos. Pensados para pieles que buscan cuidado real.</p>
+    </article>
+    <article class="card">
+      <h3>Pequeños lotes</h3>
+      <p>Producción limitada para garantizar frescura y consistencia. Cada jabón pasa por manos que lo perfeccionan.</p>
+    </article>
+    <article class="card">
+      <h3>Sostenibilidad</h3>
+      <p>Selección responsable, empaque reducido y apoyo a proveedores locales. Belleza que también cuida el planeta.</p>
+    </article>
+  </section>
+
+  <h2 class="section-title">Nuestra misión y visión</h2>
+  <section class="grid" aria-label="Misión y visión">
+    <article class="card">
+      <h3>Misión</h3>
+      <p>Inspirar bienestar y conexión con lo natural a través de piezas artesanales que convierten la rutina en un ritual de amor propio.</p>
+    </article>
+    <article class="card">
+      <h3>Visión</h3>
+      <p>Ser referente en cuidado personal consciente, expandiendo nuestras raíces desde Sinaloa hacia nuevos mercados con impacto positivo.</p>
+    </article>
+  </section>
+
+  <h2 class="section-title">Lo que nos hace diferentes</h2>
+  <section class="features" aria-label="Diferenciales">
+    <div class="feature">
+      <div class="feature-icon">🌸</div>
+      <div>
+        <strong>Diseño con alma</strong>
+        <p style="margin:4px 0 0;">Formas florales que comunican delicadeza y armonía, pensadas para ser tan bellas como funcionales.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🥥</div>
+      <div>
+        <strong>Ingredientes nobles</strong>
+        <p style="margin:4px 0 0;">Coco, avena, lavanda y sábila; seleccionados por sus beneficios y por su origen responsable.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <div>
+        <strong>Trabajo local</strong>
+        <p style="margin:4px 0 0;">Artesanía que impulsa comunidad. Valor en cada etapa: desde la fuente hasta tus manos.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">♻️</div>
+      <div>
+        <strong>Impacto consciente</strong>
+        <p style="margin:4px 0 0;">Empaques mínimos, ciclos limpios y decisiones que priorizan el bienestar colectivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Nuestra historia</h2>
+  <section class="grid" aria-label="Historia">
+    <article class="card">
+      <h3>Raíces</h3>
+      <p>JOLI surge de una búsqueda personal por transformar el cuidado diario en un ritual. Empezamos con pequeños moldes y grandes ideas.</p>
+    </article>
+    <article class="card">
+      <h3>Exploración</h3>
+      <p>Iteramos recetas, probamos ingredientes locales y perfeccionamos cada detalle: textura, aroma, forma y experiencia de uso.</p>
+    </article>
+    <article class="card">
+      <h3>Propósito</h3>
+      <p>Consolidamos una filosofía clara: calidad artesanal, estética honesta y sostenibilidad como base de todo lo que hacemos.</p>
+    </article>
+  </section>
+
+  <section class="about-cta" aria-label="Llamado a la acción">
+    <p><strong>¿Quieres conocer más?</strong> Descubre nuestros procesos, ingredientes y colecciones especiales.</p>
+    <a href="productos.html" class="btn">Ver productos</a>
+  </section>
+
+  <footer>
+    © JOLI — Jabones artesanales. Sinaloa, México.
+  </footer>
+
+</body>
+</html>
+
+
+    </body>
+</html>

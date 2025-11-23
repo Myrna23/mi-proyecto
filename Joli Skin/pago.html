@@ -1,0 +1,190 @@
+<script>
+    // ----------------------------------------------------
+    // CONSTANTES Y FUNCIONES BASE (NECESARIAS AQUÍ)
+    // ----------------------------------------------------
+    const CART_STORAGE_KEY = 'joli_shopping_cart'; 
+    // Constante necesaria, asumo que existe en tu HTML en otra sección.
+    const COSTO_ENVIO = 80.00; 
+
+    /**
+     * Recupera el carrito guardado en localStorage o devuelve un array vacío.
+     */
+    function getCart() {
+        try {
+            const cartJSON = localStorage.getItem(CART_STORAGE_KEY);
+            return cartJSON ? JSON.parse(cartJSON) : [];
+        } catch (e) {
+            console.error("Error al recuperar el carrito:", e);
+            return [];
+        }
+    }
+
+    /**
+     * Guarda el contenido del carrito en localStorage.
+     */
+    function saveCart(cart) {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    }
+
+    // Función necesaria para calcular el total. Asumo que está definida en tu archivo completo.
+    function calculateTotal(cart) {
+        let subtotal = cart.reduce((sum, item) => sum + (item.cantidad * item.precioUnitario), 0);
+        return subtotal + COSTO_ENVIO;
+    }
+    
+    // Función necesaria para actualizar el contador del carrito. Asumo que está definida en tu archivo completo.
+    function updateCartCounter() {
+        const cart = getCart();
+        const totalItems = cart.reduce((sum, item) => sum + item.cantidad, 0);
+        const counterElement = document.getElementById('contador-carrito');
+        if (counterElement) {
+            counterElement.textContent = totalItems;
+             counterElement.style.display = totalItems > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+
+    // ----------------------------------------------------
+    // FUNCIONES ESPECÍFICAS DE PAGO
+    // ----------------------------------------------------
+
+    /**
+     * Muestra el resumen de los productos del carrito en la página de pago.
+     * (Esta función la usaremos para calcular y mostrar el total, si es necesario)
+     */
+    function displayOrderSummary() {
+        const cart = getCart();
+        const totalPagar = calculateTotal(cart);
+
+        // **Ajuste:** Aquí deberías tener un elemento en tu HTML para mostrar el total final 
+        // y poder usarlo en el handlePaymentSubmission. Usaré 'total-pago' como en tu original.
+        const totalElement = document.getElementById('total-pago'); 
+        if (totalElement) {
+            totalElement.textContent = `$${totalPagar.toFixed(2)} MXN`;
+        }
+        
+        // El resto de la lógica de la lista (lista-productos-pago) se mantiene igual
+        const listElement = document.getElementById('lista-productos-pago');
+        let subtotal = 0;
+
+        if (!listElement) return;
+
+        listElement.innerHTML = ''; // Limpiar lista
+
+        if (cart.length === 0) {
+            listElement.innerHTML = '<li>Tu carrito está vacío. Por favor regresa a la tienda.</li>';
+            return;
+        }
+
+        cart.forEach(item => {
+            const itemTotal = item.cantidad * item.precioUnitario;
+            subtotal += itemTotal;
+            
+            const listItem = document.createElement('li');
+            listItem.textContent = `${item.cantidad} x ${item.nombre} (${item.fragancia}) - $${itemTotal.toFixed(2)} MXN`;
+            listElement.appendChild(listItem);
+        });
+    }
+
+    /**
+     * Maneja el evento de envío del formulario de pago, simula la compra y limpia el carrito.
+     * **CORRECCIÓN:** Se añade la validación de la tarjeta aquí.
+     */
+    function handlePaymentSubmission(event) {
+        event.preventDefault(); 
+        
+        const cart = getCart();
+
+        // 1. Validar que el carrito no esté vacío
+        if (cart.length === 0) {
+            alert("No puedes finalizar la compra. Tu carrito está vacío.");
+            return;
+        }
+        
+        // 2. Obtener y validar campos de envío/titular
+        const nombreCliente = document.getElementById('nombre').value;
+        const titularTarjeta = document.getElementById('titular').value;
+        const tarjetaInput = document.getElementById('numero-tarjeta');
+        const cvvInput = document.getElementById('cvv');
+
+        if (!nombreCliente || !titularTarjeta) {
+            alert("Por favor, rellena tu Nombre Completo y el Nombre del Titular de la tarjeta.");
+            return;
+        }
+
+        // 3. Validar Campos de Pago (Simulación de seguridad)
+        if (tarjetaInput.value.length < 13 || cvvInput.value.length < 3) {
+            alert("Por favor, verifica el número de tarjeta (13-16 dígitos) y el CVV (3-4 dígitos).");
+            return;
+        }
+
+        // 4. Obtener el total final (Calculado al iniciar la página)
+        const totalPagarElement = document.getElementById('total-pago');
+        const totalFinal = totalPagarElement ? totalPagarElement.textContent : 'N/A';
+        
+        // 5. Simular la compra y dar feedback
+        alert(`🎉 ¡Gracias por tu compra, ${titularTarjeta}! Tu pedido de ${totalFinal} ha sido procesado y se enviará a nombre de ${nombreCliente}.`);
+        
+        // 6. Limpiar el carrito después de la compra exitosa
+        localStorage.removeItem(CART_STORAGE_KEY);
+        updateCartCounter(); // Actualiza el contador del ícono del carrito
+        
+        // 7. Redirigir al cliente a una página de confirmación
+        window.location.href = 'confirmacion.html'; 
+    }
+
+    // ----------------------------------------------------
+    // INICIALIZACIÓN
+    // ----------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+        // Muestra los productos del carrito y calcula el total
+        displayOrderSummary(); 
+
+        // Añadir el listener al formulario
+        const form = document.getElementById('formulario-envio');
+        if (form) {
+            form.addEventListener('submit', handlePaymentSubmission);
+        }
+    });
+</script>
+
+<section class="formulario-pago">
+    <h3>Detalles de Envío y Pago</h3>
+    <form id="formulario-envio"> 
+        
+        <label for="nombre">Nombre Completo del Cliente:</label>
+        <input type="text" id="nombre" required>
+
+        <fieldset class="datos-tarjeta">
+            <legend>Información de la Tarjeta</legend>
+
+            <label for="titular">Nombre del Titular:</label>
+            <input type="text" id="titular" required 
+                   placeholder="Como aparece en la tarjeta">
+
+            <label for="numero-tarjeta">Número de Tarjeta:</label>
+            <input type="text" id="numero-tarjeta" required 
+                   maxlength="16" pattern="\d{13,16}" 
+                   placeholder="XXXX XXXX XXXX XXXX">
+
+            <div class="campos-dobles">
+                <div>
+                    <label for="vencimiento">Vencimiento (MM/AA):</label>
+                    <input type="text" id="vencimiento" required 
+                           maxlength="5" pattern="(0[1-9]|1[0-2])\/\d{2}"
+                           placeholder="MM/AA">
+                </div>
+                <div>
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv" required 
+                           maxlength="4" pattern="\d{3,4}"
+                           placeholder="XXX">
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit" id="boton-pagar" class="boton-comprar">
+            Pagar y Finalizar Compra
+        </button>
+    </form>
+</section>
